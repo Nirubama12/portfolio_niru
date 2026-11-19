@@ -12,7 +12,6 @@ function Photo() {
         alt={`Portrait of ${profile.name}`}
         onError={() => setOk(false)}
       />
-      <figcaption><span className="dot" />{profile.location}</figcaption>
     </figure>
   );
 }

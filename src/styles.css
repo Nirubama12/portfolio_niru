@@ -119,11 +119,6 @@ button { font: inherit; color: inherit; }
   display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%;
   border-radius: 20px; border: 1px solid var(--line); box-shadow: 0 24px 50px -28px rgba(15, 29, 22, 0.55);
 }
-.photo figcaption {
-  position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 8px;
-  padding: 6px 10px; border-radius: 8px; font-family: var(--mono); font-size: 0.74rem;
-  background: color-mix(in srgb, var(--card) 88%, transparent); backdrop-filter: blur(8px); color: var(--ink);
-}
 .hero-name { display: flex; flex-direction: column; gap: 14px; }
 .prompt { font-family: var(--mono); font-size: 0.95rem; color: var(--muted); }
 .prompt span { color: var(--orange); }
