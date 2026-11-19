@@ -4,7 +4,18 @@
 
 export const profile = {
   name: "Nirubama Anbhazhakan",
+  firstName: "Nirubama",
   initials: "NA",
+  location: "Seattle, WA",
+  availability: "Open to SWE, Data Science & ML roles",
+  // Rotating words in the hero: "I build …"
+  roles: ["backend systems.", "data pipelines.", "ML models.", "LLM applications.", "things people use."],
+  quote: "Messy real-world data, meet a real user.",
+  now: [
+    { label: "Studying", value: "MS Data Science @ UW" },
+    { label: "Building", value: "DriftLens, an LLM drift auditor" },
+    { label: "Researching", value: "UW Data Science Society" },
+  ],
   email: "nirubama.anbu@yahoo.in",
   tagline: "I build software, data pipelines and AI that people actually use.",
   intro:
@@ -58,9 +69,22 @@ export type Project = {
   tags: string[];
   // e.g. [{ label: "Code", url: "https://github.com/Nirubama12/driftlens" }]
   links?: { label: string; url: string }[];
+  featured?: boolean;
+  award?: boolean;
 };
 
 export const projects: Project[] = [
+  {
+    title: "Neri Cash: Cash-Flow Copilot",
+    category: "data",
+    featured: true,
+    award: true,
+    badge: "Hackathon · 2nd of 22",
+    status: "Oct 2026",
+    description:
+      "A copilot for small businesses that forecasts cash 13 weeks ahead and suggests daily actions, such as which customer to chase or which bill to push back. I owned data ingestion across CSV, XLSX, invoice links and Zoho. Built at the Claude Impact Lab Hackathon (Seattle AI Week).",
+    tags: ["Claude API", "Forecasting", "Data Ingestion", "Zoho"],
+  },
   {
     title: "DriftLens",
     category: "ml",
@@ -69,15 +93,6 @@ export const projects: Project[] = [
     description:
       "An LLM behaviour auditing tool that measures how outputs shift between prompt and model versions. It embeds outputs with nomic-embed, tracks cosine-similarity drift by input category, plots a UMAP 2D view, and writes a plain-English audit report.",
     tags: ["Python", "nomic-embed", "UMAP", "LLMs"],
-  },
-  {
-    title: "Neri Cash: Cash-Flow Copilot",
-    category: "data",
-    badge: "Hackathon · 2nd of 22",
-    status: "Oct 2026",
-    description:
-      "A copilot for small businesses that forecasts cash 13 weeks ahead and suggests daily actions, such as which customer to chase or which bill to push back. I owned data ingestion across CSV, XLSX, invoice links and Zoho. Built at the Claude Impact Lab Hackathon (Seattle AI Week).",
-    tags: ["Claude API", "Forecasting", "Data Ingestion", "Zoho"],
   },
   {
     title: "Digital Twin Yoga Assistant",
@@ -117,11 +132,12 @@ export const projects: Project[] = [
   },
 ];
 
-export const experience: { role: string; org: string; dates: string; points: string[] }[] = [
+export const experience: { role: string; org: string; dates: string; kind: string; points: string[] }[] = [
   {
-    role: "MS, Data Science",
+    role: "MS, Data Science (expected 2028)",
     org: "University of Washington",
-    dates: "Sep 2026 – May 2028 (exp.)",
+    dates: "Sep 2026 – May 2028",
+    kind: "Education",
     points: [
       "Member, Research & Analytics Team, Data Science Society: team research project with peer review of proposals, methods and presentations.",
     ],
@@ -130,6 +146,7 @@ export const experience: { role: string; org: string; dates: string; points: str
     role: "Developer Associate",
     org: "SAP Labs India",
     dates: "Jul 2024 – Jul 2026",
+    kind: "Full-time",
     points: [
       "Co-built the Mobile Pipelines Dashboard from scratch, giving 200+ mobile teams real-time CI/CD health visibility.",
       "Unified telemetry from multiple orchestrators into a normalised SQL schema through a Go collector and pub/sub.",
@@ -141,12 +158,14 @@ export const experience: { role: string; org: string; dates: string; points: str
     role: "Summer Intern",
     org: "SAP Labs India",
     dates: "Jun 2023 – Aug 2023",
+    kind: "Internship",
     points: ["Automated customer registration and sales order workflows with SAP Conversational AI."],
   },
   {
     role: "B.E., Computer Science",
     org: "College of Engineering Guindy",
     dates: "Nov 2020 – Apr 2024",
+    kind: "Education",
     points: [
       "Anna University, Chennai. CGPA 9.05 / 10.",
       "Head of Marketing, Student Entrepreneurship Club (Startify, Enantra); Head of Content & Secretary, Pixels Photography Club.",
