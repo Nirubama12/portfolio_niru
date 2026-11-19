@@ -9,9 +9,7 @@ export default function Hero() {
       <p className="lead">{profile.intro}</p>
       <div className="hero-actions">
         <a href="#projects" className="btn btn-primary">View my work</a>
-        <a href={`${import.meta.env.BASE_URL}resume.pdf`} className="btn btn-ghost" target="_blank" rel="noopener">
-          Download résumé
-        </a>
+        <a href="#contact" className="btn btn-ghost">Get in touch</a>
       </div>
       <ul className="socials">
         {profile.socials.map((s) => (

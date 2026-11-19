@@ -16,7 +16,8 @@ All text (bio, skills, projects, experience) lives in [`src/data/profile.ts`](sr
 To add a link to a project, add a `links` field, e.g.
 `links: [{ label: "Code", url: "https://github.com/Nirubama12/driftlens" }]`.
 
-Replace `public/resume.pdf` to update the downloadable résumé.
+To add a downloadable résumé, put it at `public/resume.pdf` and link it from `src/components/Hero.tsx`
+using ``${import.meta.env.BASE_URL}resume.pdf``.
 
 ## Deployment
 
