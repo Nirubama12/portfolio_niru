@@ -8,7 +8,7 @@ export const profile = {
   displayName: "Niru",
   // Photo in public/ (cropped face to mid-chest, 4:5). Set to "" to hide it.
   photo: "me.jpg",
-  email: "nirubama.anbu@yahoo.in",
+  email: "niru12@uw.edu",
   location: "Seattle, WA",
   availability: "Available for roles",
   roleLine: "Software · Data Science · ML",
@@ -19,7 +19,7 @@ export const profile = {
   socials: [
     { label: "GitHub", url: "https://github.com/Nirubama12" },
     { label: "LinkedIn", url: "https://linkedin.com/in/nirubama-anbu" },
-    { label: "Email", url: "mailto:nirubama.anbu@yahoo.in" },
+    { label: "Email", url: "mailto:niru12@uw.edu" },
   ],
   about: {
     title: ["From backend systems to", "LLM evaluation", "."],
