@@ -1,24 +1,24 @@
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
+import Stats from "./components/Stats";
 import About from "./components/About";
-import Skills from "./components/Skills";
 import Projects from "./components/Projects";
-import Experience from "./components/Experience";
+import Capabilities from "./components/Capabilities";
+import Journey from "./components/Journey";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
-import { useSpotlight } from "./hooks/useSpotlight";
 
 export default function App() {
-  useSpotlight();
   return (
     <>
       <Nav />
-      <main id="top">
+      <main>
         <Hero />
+        <Stats />
         <About />
-        <Skills />
         <Projects />
-        <Experience />
+        <Capabilities />
+        <Journey />
         <Contact />
       </main>
       <Footer />

@@ -1,12 +1,10 @@
 import { useState } from "react";
-import { useInView } from "./Section";
+import { Section } from "./Reveal";
+import { ArrowRight } from "./Icons";
 import { profile } from "../data/profile";
-import { ArrowIcon } from "./Icons";
 
 export default function Contact() {
-  const { ref, visible } = useInView<HTMLElement>();
   const [copied, setCopied] = useState(false);
-
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(profile.email);
@@ -18,26 +16,26 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" ref={ref} className={`section container reveal ${visible ? "visible" : ""}`}>
-      <div className="cta">
-        <span className="kicker">Contact</span>
-        <h2>
-          Let's build something <span className="serif">together</span>.
+    <Section id="contact">
+      <div className="dark-block contact-block">
+        <span className="label">07 / contact</span>
+        <h2 className="contact-big">
+          Let's build something <span className="hl">together.</span>
         </h2>
-        <p>
-          I'm open to software engineering, data science, ML and GenAI roles and internships.
-          If you have an opportunity or just want to chat, my inbox is open.
-        </p>
-        <div className="cta-actions">
-          <a href={`mailto:${profile.email}`} className="btn btn-primary">
-            Say hello <ArrowIcon />
-          </a>
-          <button className="btn btn-ghost" onClick={copy} style={{ font: "inherit", cursor: "pointer" }}>
-            {profile.email}
-          </button>
+        <div className="contact-row">
+          <p>
+            I'm open to software engineering, data science, ML and GenAI roles and internships.
+            If you have an opportunity or just want to chat, my inbox is open.
+          </p>
+          <div>
+            <div className="contact-actions">
+              <a href={`mailto:${profile.email}`} className="btn btn-orange">Say hello <ArrowRight /></a>
+              <button className="btn btn-outline" onClick={copy}>{copied ? "Copied ✓" : "Copy email"}</button>
+            </div>
+            <div className="copied" aria-live="polite">{profile.email}</div>
+          </div>
         </div>
-        <div className="copied" aria-live="polite">{copied ? "✓ Copied to clipboard" : ""}</div>
       </div>
-    </section>
+    </Section>
   );
 }
