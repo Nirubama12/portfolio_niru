@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Section } from "./Reveal";
-import { ArrowRight } from "./Icons";
+import { ArrowRight, GitHubIcon, LinkedInIcon } from "./Icons";
 import { profile } from "../data/profile";
 
 export default function Contact() {
@@ -31,6 +31,8 @@ export default function Contact() {
             <div className="contact-actions">
               <a href={`mailto:${profile.email}`} className="btn btn-orange">Say hello <ArrowRight /></a>
               <button className="btn btn-outline" onClick={copy}>{copied ? "Copied ✓" : "Copy email"}</button>
+              <a className="btn btn-outline" href={profile.socials[1].url} target="_blank" rel="noopener"><LinkedInIcon /> LinkedIn</a>
+              <a className="btn btn-outline" href={profile.socials[0].url} target="_blank" rel="noopener"><GitHubIcon /> GitHub</a>
             </div>
             <div className="copied" aria-live="polite">{profile.email}</div>
           </div>

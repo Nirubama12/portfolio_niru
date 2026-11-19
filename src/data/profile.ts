@@ -18,7 +18,7 @@ export const profile = {
     "MS Data Science at the University of Washington. Previously two years at SAP Labs, where I built a dashboard used by 200+ mobile teams and put an LLM into production log analysis.",
   socials: [
     { label: "GitHub", url: "https://github.com/Nirubama12" },
-    { label: "LinkedIn", url: "https://linkedin.com/in/nirubama-anbu" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/nirubama-anbu/" },
     { label: "Email", url: "mailto:niru12@uw.edu" },
   ],
   about: {

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { profile } from "../data/profile";
-import { ArrowRight } from "./Icons";
+import { ArrowRight, GitHubIcon, LinkedInIcon, MailIcon } from "./Icons";
 
 function Photo() {
   const [ok, setOk] = useState(Boolean(profile.photo));
@@ -31,7 +31,14 @@ export default function Hero() {
       </div>
 
       <div className="hero-meta rise d2">
-        <span className="label">{profile.roleLine}</span>
+        <div className="meta-left">
+          <span className="label">{profile.roleLine}</span>
+          <div className="socials">
+            <a className="social" href={profile.socials[0].url} target="_blank" rel="noopener" aria-label="GitHub"><GitHubIcon /></a>
+            <a className="social" href={profile.socials[1].url} target="_blank" rel="noopener" aria-label="LinkedIn"><LinkedInIcon /></a>
+            <a className="social" href={`mailto:${profile.email}`} aria-label="Email"><MailIcon /></a>
+          </div>
+        </div>
         <div className="hero-actions">
           <a href="#work" className="btn btn-orange">View projects <ArrowRight /></a>
           <a href="#contact" className="btn btn-outline">Get in touch</a>

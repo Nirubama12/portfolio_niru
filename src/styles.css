@@ -138,6 +138,13 @@ button { font: inherit; color: inherit; }
   display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
   margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line);
 }
+.meta-left { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.socials { display: flex; gap: 8px; }
+.social {
+  width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center;
+  border: 1px solid var(--line); color: var(--muted); transition: color 0.2s, border-color 0.2s, transform 0.2s;
+}
+.social:hover { color: var(--orange); border-color: var(--orange); transform: translateY(-2px); }
 .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
 /* Showcase panel */
