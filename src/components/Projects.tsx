@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Section, SecHead } from "./Reveal";
 import ProjectVisual from "./ProjectVisual";
 import { ArrowUpRight } from "./Icons";
-import { projects, type ProjectCategory } from "../data/profile";
+import { projects, type Project, type ProjectCategory } from "../data/profile";
 
 const filters: { label: string; value: ProjectCategory | "all" }[] = [
   { label: "All", value: "all" },
@@ -11,9 +11,65 @@ const filters: { label: string; value: ProjectCategory | "all" }[] = [
   { label: "Data", value: "data" },
 ];
 
+function CaseStudy({ p, n }: { p: Project; n: number }) {
+  return (
+    <article className="showcase case">
+      <div className="showcase-head">
+        <div>
+          <div className="showcase-title">
+            <span className="label">{p.status}</span>
+            {p.title} <span className="case-sub">· {p.subtitle}</span>
+          </div>
+          <div className="case-links">
+            <span className="case-tags">{p.hashtags.join(" ")}</span>
+            {p.links?.map((l) => (
+              <a key={l.url} href={l.url} target="_blank" rel="noopener" className="showcase-link">
+                {l.label} <ArrowUpRight />
+              </a>
+            ))}
+          </div>
+        </div>
+        <div>
+          <div className="idx">// {String(n).padStart(2, "0")}</div>
+          <div className="idx-bars">
+            {projects.map((_, i) => <i key={i} className={i === n - 1 ? "on" : ""} />)}
+          </div>
+        </div>
+      </div>
+
+      <div className="screen">
+        <div className="screen-top">
+          <h3>{p.headline[0]}<span className="hl">{p.headline[1]}</span>{p.headline[2]}</h3>
+          <p className="screen-copy">{p.description}</p>
+        </div>
+        <div className="checks">
+          {p.features.map((f) => <span key={f}>{f}</span>)}
+        </div>
+        <div className="widgets">
+          <div className="widget light">
+            <div className="w-label">result</div>
+            <div className="w-num">{p.metric}</div>
+            <div className="w-desc">{p.metricLabel}</div>
+            {p.highlights?.map((h) => (
+              <div className="w-hl" key={h.label}><b>{h.value}</b><span>{h.label}</span></div>
+            ))}
+          </div>
+          <div className="widget visual" aria-hidden>
+            <ProjectVisual kind={p.visual} fit="contain" />
+          </div>
+          <div className="widget">
+            <div className="w-label">my_role</div>
+            <p className="w-role">{p.role}</p>
+            <ul className="w-tags">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export default function Projects() {
   const [active, setActive] = useState<ProjectCategory | "all">("all");
-  const shown = projects.filter((p) => active === "all" || p.category === active);
   const count = (v: ProjectCategory | "all") => (v === "all" ? projects.length : projects.filter((p) => p.category === v).length);
 
   return (
@@ -21,7 +77,7 @@ export default function Projects() {
       <SecHead
         index="03"
         slug="projects"
-        title="Selected projects."
+        title="Projects."
         desc="Systems I've shipped in production at SAP, plus things I've built at hackathons and on my own."
       />
       <div className="filters">
@@ -31,39 +87,10 @@ export default function Projects() {
           </button>
         ))}
       </div>
-      <div className="work-grid" key={active}>
-        {shown.map((p, i) => (
-          <article className={`work-card ${p.wide ? "wide" : ""}`} key={p.title} style={{ animationDelay: `${i * 60}ms` }}>
-            <div className="wc-media">
-            <div className="wc-top">
-              <span className="wc-title">{p.title}</span>
-              <span className="wc-tags">{p.hashtags.join(" ")}</span>
-            </div>
-            <div className="wc-visual">
-              <ProjectVisual kind={p.visual} />
-              <span className="wc-status">{p.status}</span>
-            </div>
-            </div>
-            <div className="wc-body">
-              <div className="wc-metric">{p.metric}</div>
-              <p className="wc-metric-label">{p.metricLabel}</p>
-              {p.highlights && (
-                <div className="wc-highlights">
-                  {p.highlights.map((h) => (
-                    <div key={h.label}><b>{h.value}</b><span>{h.label}</span></div>
-                  ))}
-                </div>
-              )}
-              <p className="wc-desc">{p.description}</p>
-              <ul className="wc-chips">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
-              {p.links && p.links.length > 0 && (
-                <div className="wc-links">
-                  {p.links.map((l) => <a key={l.url} href={l.url} target="_blank" rel="noopener">{l.label} <ArrowUpRight /></a>)}
-                </div>
-              )}
-            </div>
-          </article>
-        ))}
+      <div className="cases" key={active}>
+        {projects.map((p, i) =>
+          active === "all" || p.category === active ? <CaseStudy key={p.title} p={p} n={i + 1} /> : null
+        )}
       </div>
     </Section>
   );

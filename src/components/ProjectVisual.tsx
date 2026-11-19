@@ -165,9 +165,54 @@ function Stock() {
 }
 
 /** fit="cover" fills the box (cropping edges); fit="contain" shows the whole drawing. */
+function Guideline() {
+  const mono = "Geist Mono, ui-monospace, monospace";
+  return (
+    <g fontFamily={mono} fontSize="9">
+      {/* PDF page */}
+      <g transform="translate(20 40)">
+        <path d="M0 0 H54 L70 16 V130 H0 Z" fill="#f8f5ef" />
+        <path d="M54 0 V16 H70" fill="none" stroke="#cfc8bb" />
+        {[28, 40, 52, 64, 76, 88, 100, 112].map((y, i) => (
+          <rect key={y} x="9" y={y} width={i % 3 === 2 ? 34 : 52} height="4" rx="2" fill={i === 3 ? ORANGE : "#cfc8bb"} />
+        ))}
+        <text x="9" y="16" fill="#151513" fontSize="8">PDF</text>
+      </g>
+      <path d="M98 110 H120" stroke={`${CREAM}0.5)`} strokeDasharray="3 3" markerEnd="url(#garr)" />
+      {/* logic model */}
+      <g transform="translate(124 52)">
+        <rect width="88" height="116" rx="9" fill={`${CREAM}0.06)`} stroke={`${CREAM}0.22)`} />
+        <text x="10" y="18" fill={ORANGE}>{"{ rules }"}</text>
+        {["R1 refer", "R3 + dose", "R5 home", "R6 cough"].map((r, i) => (
+          <g key={r} transform={`translate(10 ${34 + i * 19})`}>
+            <rect width="68" height="13" rx="3" fill={`${CREAM}0.08)`} />
+            <text x="5" y="9.5" fill={`${CREAM}0.75)`} fontSize="8">{r}</text>
+          </g>
+        ))}
+      </g>
+      <path d="M216 110 H236" stroke={`${CREAM}0.5)`} strokeDasharray="3 3" markerEnd="url(#garr)" />
+      {/* phone form */}
+      <g transform="translate(240 38)">
+        <rect width="62" height="144" rx="11" fill="#151513" stroke={`${CREAM}0.35)`} />
+        <rect x="8" y="16" width="46" height="8" rx="2" fill={`${CREAM}0.5)`} />
+        {[34, 54, 74].map((y) => (
+          <g key={y}>
+            <circle cx="13" cy={y + 4} r="3.5" fill="none" stroke={`${CREAM}0.5)`} />
+            <rect x="21" y={y + 1} width="30" height="6" rx="2" fill={`${CREAM}0.25)`} />
+          </g>
+        ))}
+        <rect x="8" y="112" width="46" height="16" rx="4" fill={ORANGE} />
+        <text x="16" y="123" fill="#fff" fontSize="7.5">Submit</text>
+      </g>
+      <defs><marker id="garr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill={`${CREAM}0.6)`} /></marker></defs>
+      <text x="20" y="26" fill={`${CREAM}0.55)`}>guideline → logic → form</text>
+    </g>
+  );
+}
+
 export default function ProjectVisual({ kind, fit = "cover" }: { kind: Kind; fit?: "cover" | "contain" }) {
   return (
-    <svg viewBox="0 0 320 220" preserveAspectRatio={fit === "cover" ? "xMidYMid slice" : "xMidYMin meet"} aria-hidden>
+    <svg viewBox="0 0 320 220" preserveAspectRatio={fit === "cover" ? "xMidYMid slice" : "xMidYMid meet"} aria-hidden>
       <GridLines />
       {kind === "forecast" && <Forecast />}
       {kind === "scatter" && <Scatter />}
@@ -176,6 +221,7 @@ export default function ProjectVisual({ kind, fit = "cover" }: { kind: Kind; fit
       {kind === "pipeline" && <Pipeline />}
       {kind === "logs" && <Logs />}
       {kind === "stock" && <Stock />}
+      {kind === "guideline" && <Guideline />}
     </svg>
   );
 }
