@@ -133,9 +133,41 @@ function Logs() {
   );
 }
 
-export default function ProjectVisual({ kind }: { kind: Kind }) {
+function Stock() {
+  const r = rng(11);
+  let p = 120;
+  const candles = Array.from({ length: 18 }, (_, i) => {
+    const o = p;
+    p = Math.max(50, Math.min(175, p + (r() - 0.42) * 26));
+    const c = p;
+    return { x: 30 + i * 15, o, c, hi: Math.min(o, c) - 4 - r() * 8, lo: Math.max(o, c) + 4 + r() * 8 };
+  });
   return (
-    <svg viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice" aria-hidden>
+    <g>
+      {candles.map((k, i) => {
+        const up = k.c < k.o; // smaller y = higher price
+        const col = up ? "#2fa36b" : ORANGE;
+        return (
+          <g key={i}>
+            <line x1={k.x + 4} y1={k.hi} x2={k.x + 4} y2={k.lo} stroke={col} strokeWidth="1.2" />
+            <rect x={k.x} y={Math.min(k.o, k.c)} width="8" height={Math.max(2, Math.abs(k.c - k.o))} rx="1.5" fill={col} />
+          </g>
+        );
+      })}
+      <polyline points={candles.map((k) => `${k.x + 4},${k.c}`).join(" ")} fill="none" stroke={`${CREAM}0.35)`} strokeWidth="1" strokeDasharray="3 3" />
+      <text x="24" y="34" fill={`${CREAM}0.55)`} fontFamily="Geist Mono, ui-monospace, monospace" fontSize="10">TCS.NS · 15m</text>
+      <g transform="translate(232 22)">
+        <rect width="66" height="22" rx="6" fill="#2fa36b" opacity="0.9" />
+        <text x="11" y="15" fill="#fff" fontFamily="Geist Mono, ui-monospace, monospace" fontSize="10">BUY ▲</text>
+      </g>
+    </g>
+  );
+}
+
+/** fit="cover" fills the box (cropping edges); fit="contain" shows the whole drawing. */
+export default function ProjectVisual({ kind, fit = "cover" }: { kind: Kind; fit?: "cover" | "contain" }) {
+  return (
+    <svg viewBox="0 0 320 220" preserveAspectRatio={fit === "cover" ? "xMidYMid slice" : "xMidYMin meet"} aria-hidden>
       <GridLines />
       {kind === "forecast" && <Forecast />}
       {kind === "scatter" && <Scatter />}
@@ -143,6 +175,7 @@ export default function ProjectVisual({ kind }: { kind: Kind }) {
       {kind === "dashboard" && <Dashboard />}
       {kind === "pipeline" && <Pipeline />}
       {kind === "logs" && <Logs />}
+      {kind === "stock" && <Stock />}
     </svg>
   );
 }

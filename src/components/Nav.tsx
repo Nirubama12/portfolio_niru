@@ -7,6 +7,7 @@ const links = [
   { label: "Home", id: "top" },
   { label: "About", id: "about" },
   { label: "Projects", id: "work" },
+  { label: "Research", id: "research" },
   { label: "Stack", id: "capabilities" },
   { label: "Experience", id: "journey" },
   { label: "Contact", id: "contact" },

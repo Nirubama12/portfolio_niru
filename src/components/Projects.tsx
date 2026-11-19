@@ -19,10 +19,10 @@ export default function Projects() {
   return (
     <Section id="work">
       <SecHead
-        index="04"
+        index="03"
         slug="projects"
         title="Selected projects."
-        desc="Systems I've shipped in production, research I've published and things I've built at hackathons."
+        desc="Systems I've shipped in production at SAP, plus things I've built at hackathons and on my own."
       />
       <div className="filters">
         {filters.map((f) => (
@@ -33,7 +33,8 @@ export default function Projects() {
       </div>
       <div className="work-grid" key={active}>
         {shown.map((p, i) => (
-          <article className="work-card" key={p.title} style={{ animationDelay: `${i * 60}ms` }}>
+          <article className={`work-card ${p.wide ? "wide" : ""}`} key={p.title} style={{ animationDelay: `${i * 60}ms` }}>
+            <div className="wc-media">
             <div className="wc-top">
               <span className="wc-title">{p.title}</span>
               <span className="wc-tags">{p.hashtags.join(" ")}</span>
@@ -42,9 +43,17 @@ export default function Projects() {
               <ProjectVisual kind={p.visual} />
               <span className="wc-status">{p.status}</span>
             </div>
+            </div>
             <div className="wc-body">
               <div className="wc-metric">{p.metric}</div>
               <p className="wc-metric-label">{p.metricLabel}</p>
+              {p.highlights && (
+                <div className="wc-highlights">
+                  {p.highlights.map((h) => (
+                    <div key={h.label}><b>{h.value}</b><span>{h.label}</span></div>
+                  ))}
+                </div>
+              )}
               <p className="wc-desc">{p.description}</p>
               <ul className="wc-chips">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
               {p.links && p.links.length > 0 && (

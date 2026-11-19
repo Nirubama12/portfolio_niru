@@ -113,7 +113,17 @@ button { font: inherit; color: inherit; }
 
 /* ───────────────── Hero ───────────────── */
 .hero { padding: 72px 0 40px; }
-.hero-top { display: grid; grid-template-columns: auto 1fr; gap: 56px; align-items: end; }
+.hero-top { display: grid; grid-template-columns: auto 1fr auto; gap: 48px; align-items: end; }
+.photo { position: relative; width: clamp(180px, 17vw, 240px); margin: 0; }
+.photo img {
+  display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%;
+  border-radius: 20px; border: 1px solid var(--line); box-shadow: 0 24px 50px -28px rgba(15, 29, 22, 0.55);
+}
+.photo figcaption {
+  position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 10px; border-radius: 8px; font-family: var(--mono); font-size: 0.74rem;
+  background: color-mix(in srgb, var(--card) 88%, transparent); backdrop-filter: blur(8px); color: var(--ink);
+}
 .hero-name { display: flex; flex-direction: column; gap: 14px; }
 .prompt { font-family: var(--mono); font-size: 0.95rem; color: var(--muted); }
 .prompt span { color: var(--orange); }
@@ -194,13 +204,6 @@ button { font: inherit; color: inherit; }
 .sec-title h2 { font-weight: 600; font-size: clamp(2.2rem, 4.4vw, 3.4rem); line-height: 1.02; letter-spacing: -0.045em; }
 .sec-desc { font-family: var(--mono); font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
 
-/* ───────────────── Stats (hairline grid) ───────────────── */
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.stat { padding: 36px 28px 32px; border-left: 1px solid var(--line); }
-.stat:first-child { border-left: none; padding-left: 0; }
-.stat-num { font-family: var(--sans); font-size: clamp(2.6rem, 4.6vw, 3.8rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1; }
-.stat-label { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); margin-top: 14px; line-height: 1.6; max-width: 240px; }
-
 /* ───────────────── About (dark block) ───────────────── */
 .dark-block {
   background: var(--forest); color: var(--on-dark); border-radius: 36px; padding: clamp(36px, 6vw, 80px);
@@ -263,6 +266,57 @@ button { font: inherit; color: inherit; }
 .wc-chips li { font-family: var(--mono); font-size: 0.68rem; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--line); color: var(--muted); }
 .wc-links { display: flex; gap: 14px; margin-top: 14px; font-family: var(--mono); font-size: 0.78rem; }
 .wc-links a { color: var(--orange); display: inline-flex; align-items: center; gap: 4px; }
+
+/* Wide (full-row) project card */
+.work-card.wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; padding: 18px; }
+.work-card.wide .wc-media { display: flex; flex-direction: column; }
+.work-card.wide .wc-visual { flex: 1; aspect-ratio: auto; min-height: 300px; }
+.work-card.wide .wc-body { padding: 12px 12px 8px 0; }
+.work-card.wide .wc-metric { font-size: 3.4rem; }
+.wc-highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-top: 20px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.wc-highlights div { background: var(--card); padding: 14px 16px; }
+.wc-highlights b { display: block; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.04em; }
+.wc-highlights span { display: block; font-family: var(--mono); font-size: 0.74rem; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+a.award-chip { transition: transform 0.2s; }
+a.award-chip:hover { transform: translateY(-2px); }
+
+/* ───────────────── Research ───────────────── */
+.patent {
+  display: grid; grid-template-columns: 1fr 1.25fr; gap: 0; border-radius: 28px; overflow: hidden;
+  background: var(--card); border: 1px solid var(--line);
+}
+.patent-visual { position: relative; background: var(--forest); min-height: 420px; }
+.patent-visual svg { position: absolute; inset: 16px 16px 110px; width: calc(100% - 32px); height: calc(100% - 126px); }
+.patent-metric {
+  position: absolute; left: 22px; bottom: 22px; right: 22px; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;
+  padding: 16px 18px; border-radius: 14px; background: rgba(15, 29, 22, 0.75); backdrop-filter: blur(6px); border: 1px solid var(--forest-line);
+}
+.patent-metric b { font-size: 2.6rem; font-weight: 600; letter-spacing: -0.05em; color: var(--on-dark); line-height: 1; }
+.patent-metric span { font-family: var(--mono); font-size: 0.8rem; color: var(--on-dark-muted); }
+.patent-body { padding: clamp(28px, 4vw, 48px); }
+.patent-meta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 0.8rem; color: var(--muted); }
+.patent-status {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 8px;
+  background: rgba(228, 87, 46, 0.1); color: var(--orange); font-family: var(--mono); font-weight: 500;
+}
+.patent-status i { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); }
+.patent h3 { font-size: clamp(1.6rem, 2.8vw, 2.3rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.08; margin: 20px 0 14px; }
+.patent-summary { color: var(--muted); font-size: 1.05rem; max-width: 560px; }
+.patent-points { margin-top: 26px; border-top: 1px solid var(--line); }
+.patent-points div { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.patent-points dt { font-family: var(--mono); font-size: 0.8rem; color: var(--orange); padding-top: 2px; }
+.patent-points dd { font-size: 0.95rem; color: var(--ink); }
+
+.research-row { display: grid; grid-template-columns: 1fr 1fr 0.8fr; gap: 18px; margin-top: 18px; }
+.research-card { padding: 24px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
+.research-card h4 { font-size: 1.2rem; font-weight: 600; letter-spacing: -0.03em; margin-top: 14px; }
+.research-org { font-family: var(--mono); font-size: 0.8rem; color: var(--orange); margin-top: 4px; }
+.research-card p { color: var(--muted); font-size: 0.94rem; margin-top: 12px; }
+.research-card.interests { background: var(--forest); color: var(--on-dark); border-color: transparent; }
+.research-card.interests .label { color: var(--on-dark-muted); }
+.research-card.interests ul { margin-top: 14px; }
+.research-card.interests li { padding: 9px 0; border-bottom: 1px solid var(--forest-line); font-weight: 500; display: flex; justify-content: space-between; }
+.research-card.interests li::after { content: "→"; color: var(--orange); font-family: var(--mono); }
 
 /* ───────────────── Capabilities ───────────────── */
 .caps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
@@ -334,15 +388,17 @@ button { font: inherit; color: inherit; }
 @media (max-width: 1080px) {
   .work-grid { grid-template-columns: repeat(2, 1fr); }
   .caps { grid-template-columns: repeat(2, 1fr); }
-  .stats { grid-template-columns: repeat(2, 1fr); }
-  .stat:nth-child(3) { border-left: none; padding-left: 0; }
-  .stat:nth-child(n + 3) { border-top: 1px solid var(--line); }
   .widgets { grid-template-columns: 1fr 1fr; }
   .widgets .widget:last-child { display: none; }
 }
 @media (max-width: 900px) {
   .menu { display: none; }
+  .work-card.wide, .patent { grid-template-columns: 1fr; }
+  .work-card.wide .wc-body { padding: 18px 8px 8px; }
+  .patent-visual { min-height: 320px; }
+  .research-row { grid-template-columns: 1fr; }
   .hero-top { grid-template-columns: 1fr; gap: 28px; }
+  .photo { order: -1; width: 150px; }
   .screen-top { grid-template-columns: 1fr; gap: 16px; }
   .sec-head { grid-template-columns: 1fr; gap: 16px; }
   .about-grid { grid-template-columns: 1fr; gap: 40px; }
@@ -358,9 +414,8 @@ button { font: inherit; color: inherit; }
   .widgets { grid-template-columns: 1fr; }
   .widgets .widget:nth-child(2) { display: none; }
   .work-grid, .caps { grid-template-columns: 1fr; }
-  .stats { grid-template-columns: 1fr; }
-  .stat { border-left: none !important; padding-left: 0; border-top: 1px solid var(--line); }
-  .stat:first-child { border-top: none; }
+  .wc-highlights { grid-template-columns: 1fr; }
+  .patent-points div { grid-template-columns: 1fr; gap: 4px; }
   .section { padding-top: 84px; }
   .dark-block { border-radius: 24px; }
   .hero-actions .btn { flex: 1; justify-content: center; }

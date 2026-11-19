@@ -6,7 +6,7 @@ export default function About() {
   return (
     <Section id="about">
       <div className="dark-block">
-        <span className="label">03 / about</span>
+        <span className="label">02 / about</span>
         <div className="about-grid">
           <div>
             <h2 className="about-title">
