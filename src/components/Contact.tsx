@@ -24,7 +24,7 @@ export default function Contact() {
         </h2>
         <div className="contact-row">
           <p>
-            I'm open to software engineering, data science, ML and GenAI roles and internships.
+            I'm open to software engineering, data science and ML internships and roles.
             If you have an opportunity or just want to chat, my inbox is open.
           </p>
           <div>
@@ -37,7 +37,8 @@ export default function Contact() {
                 <a href={`${import.meta.env.BASE_URL}${profile.resume}`} download className="btn btn-outline"><DownloadIcon /> Résumé</a>
               )}
             </div>
-            <div className="copied" aria-live="polite">{profile.email}</div>
+            <div className="copied">{profile.email}</div>
+            <span className="sr-only" aria-live="polite">{copied ? "Email address copied to clipboard" : ""}</span>
           </div>
         </div>
       </div>

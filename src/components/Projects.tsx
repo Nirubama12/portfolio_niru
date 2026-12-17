@@ -79,7 +79,7 @@ export default function Projects() {
       />
       <div className="filters">
         {filters.map((f) => (
-          <button key={f.value} className={`filter ${active === f.value ? "active" : ""}`} onClick={() => setActive(f.value)}>
+          <button key={f.value} className={`filter ${active === f.value ? "active" : ""}`} aria-pressed={active === f.value} onClick={() => setActive(f.value)}>
             {f.label}<sup>{count(f.value)}</sup>
           </button>
         ))}

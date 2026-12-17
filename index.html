@@ -5,6 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Nirubama Anbhazhakan · Software, Data Science & AI</title>
     <meta name="description" content="Portfolio of Nirubama Anbhazhakan: software engineering, data science, machine learning and LLM applications. MS Data Science at the University of Washington." />
+    <link rel="canonical" href="https://nirubama12.github.io/portfolio_niru/" />
+    <meta name="theme-color" content="#efeae1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1d16" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://nirubama12.github.io/portfolio_niru/" />
+    <meta property="og:title" content="Nirubama Anbhazhakan · Software, Data Science & ML" />
+    <meta property="og:description" content="Software engineer and data scientist: backend systems, data pipelines and LLM applications. MS Data Science at the University of Washington, ex-SAP." />
+    <meta property="og:image" content="https://nirubama12.github.io/portfolio_niru/me.jpg" />
+    <meta property="og:image:alt" content="Portrait of Nirubama Anbhazhakan" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Nirubama Anbhazhakan · Software, Data Science & ML" />
+    <meta name="twitter:description" content="Software engineer and data scientist: backend systems, data pipelines and LLM applications. MS Data Science at the University of Washington, ex-SAP." />
+    <meta name="twitter:image" content="https://nirubama12.github.io/portfolio_niru/me.jpg" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23e5582b'/><text x='50' y='68' font-size='52' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'>N</text></svg>" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,7 +25,8 @@
     <script>
       // Apply saved theme before React mounts to avoid a flash
       (function () {
-        const saved = localStorage.getItem("theme");
+        let saved = null;
+        try { saved = localStorage.getItem("theme"); } catch (e) {}
         const dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
         document.documentElement.dataset.theme = dark ? "dark" : "light";
       })();

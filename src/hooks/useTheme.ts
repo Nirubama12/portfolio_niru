@@ -14,7 +14,7 @@ export function useTheme() {
   const toggle = () =>
     setTheme((t) => {
       const next = t === "dark" ? "light" : "dark";
-      localStorage.setItem("theme", next);
+      try { localStorage.setItem("theme", next); } catch { /* storage blocked */ }
       return next;
     });
 

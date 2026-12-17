@@ -85,50 +85,36 @@ function Dashboard() {
   );
 }
 
-function Pipeline() {
-  const srcs = [50, 110, 170];
+function Medallion() {
+  const r = rng(11);
+  const layers = [
+    { x: 20, label: "bronze", fill: "rgba(205,127,50,0.25)", stroke: "rgba(205,127,50,0.7)" },
+    { x: 92, label: "silver", fill: `${CREAM}0.1)`, stroke: `${CREAM}0.45)` },
+    { x: 164, label: "gold", fill: "rgba(240,190,80,0.22)", stroke: "rgba(240,190,80,0.75)" },
+  ];
   return (
     <g fontFamily="Geist Mono, ui-monospace, monospace" fontSize="9">
-      {srcs.map((y, i) => (
-        <g key={y}>
-          <rect x="20" y={y - 14} width="74" height="28" rx="7" fill={`${CREAM}0.06)`} stroke={`${CREAM}0.2)`} />
-          <text x="30" y={y + 3} fill={`${CREAM}0.7)`}>orch_{i + 1}</text>
-          <path d={`M94 ${y} C 120 ${y}, 120 110, 140 110`} fill="none" stroke={`${CREAM}0.3)`} strokeDasharray="3 3" />
+      <text x="20" y="26" fill={`${CREAM}0.55)`}>delta lake · medallion</text>
+      {layers.map((l, i) => (
+        <g key={l.label}>
+          <rect x={l.x} y="44" width="60" height="46" rx="8" fill={l.fill} stroke={l.stroke} />
+          <text x={l.x + 10} y="71" fill={`${CREAM}0.85)`}>{l.label}</text>
+          {i < 2 && <path d={`M${l.x + 60} 67 H ${l.x + 72}`} stroke={`${CREAM}0.45)`} markerEnd="url(#marr)" />}
         </g>
       ))}
-      <rect x="140" y="88" width="62" height="44" rx="9" fill={ORANGE} />
-      <text x="152" y="108" fill="#fff" fontSize="10">Go</text>
-      <text x="152" y="121" fill="#fff" fontSize="8">collector</text>
-      <path d="M202 110 H 226" stroke={ORANGE} strokeWidth="1.5" />
-      <g transform="translate(226 82)">
-        <ellipse cx="38" cy="8" rx="36" ry="8" fill={`${CREAM}0.15)`} stroke={`${CREAM}0.4)`} />
-        <path d="M2 8 V 48 A 36 8 0 0 0 74 48 V 8" fill={`${CREAM}0.08)`} stroke={`${CREAM}0.4)`} />
-        <text x="24" y="36" fill={`${CREAM}0.8)`} fontSize="10">SQL</text>
-      </g>
-    </g>
-  );
-}
-
-function Logs() {
-  const r = rng(3);
-  return (
-    <g fontFamily="Geist Mono, ui-monospace, monospace" fontSize="9">
-      {Array.from({ length: 10 }, (_, i) => {
-        const hit = i === 6;
-        const w = 80 + r() * 150;
-        return (
-          <g key={i} transform={`translate(0 ${30 + i * 17})`}>
-            {hit && <rect x="18" y="-9" width="284" height="15" rx="4" fill={ORANGE} opacity="0.25" />}
-            <text x="24" y="2" fill={hit ? ORANGE : `${CREAM}0.35)`}>{String(10 + i).padStart(2, "0")}:42</text>
-            <rect x="64" y="-3" width={hit ? 190 : w} height="5" rx="2.5" fill={hit ? ORANGE : `${CREAM}0.18)`} />
-          </g>
-        );
+      <path d="M224 67 H 238" stroke={ORANGE} strokeWidth="1.5" markerEnd="url(#marr)" />
+      <rect x="240" y="48" width="62" height="38" rx="8" fill={ORANGE} />
+      <text x="249" y="64" fill="#fff" fontSize="8.5">AUC 0.92</text>
+      <text x="249" y="77" fill="#fff" fontSize="7.5">anomaly</text>
+      {Array.from({ length: 34 }, (_, i) => {
+        const x = 24 + i * 8.2;
+        const flag = i === 9 || i === 22 || i === 29;
+        const h = flag ? 52 + r() * 14 : 10 + r() * 26;
+        return <rect key={i} x={x} y={196 - h} width="5" height={h} rx="1.5" fill={flag ? ORANGE : `${CREAM}0.2)`} />;
       })}
-      <g transform="translate(212 150)">
-        <rect width="88" height="40" rx="8" fill="#f8f5ef" />
-        <text x="10" y="17" fill="#151513" fontSize="9">LLM: root</text>
-        <text x="10" y="30" fill={ORANGE} fontSize="9">cause found</text>
-      </g>
+      <line x1="20" y1="150" x2="302" y2="150" stroke={ORANGE} strokeDasharray="3 3" opacity="0.6" />
+      <text x="232" y="144" fill={ORANGE} fontSize="8">MAD z &gt; 3</text>
+      <defs><marker id="marr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill={`${CREAM}0.6)`} /></marker></defs>
     </g>
   );
 }
@@ -218,8 +204,7 @@ export default function ProjectVisual({ kind, fit = "cover" }: { kind: Kind; fit
       {kind === "scatter" && <Scatter />}
       {kind === "pose" && <Pose />}
       {kind === "dashboard" && <Dashboard />}
-      {kind === "pipeline" && <Pipeline />}
-      {kind === "logs" && <Logs />}
+      {kind === "medallion" && <Medallion />}
       {kind === "stock" && <Stock />}
       {kind === "guideline" && <Guideline />}
     </svg>
