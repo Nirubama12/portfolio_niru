@@ -24,7 +24,7 @@ export default function Contact() {
         </h2>
         <div className="contact-row">
           <p>
-            I'm open to software engineering, data science and ML internships and roles.
+            I'm open to ML engineering, data science and forward deployed engineering internships and roles.
             If you have an opportunity or just want to chat, my inbox is open.
           </p>
           <div>

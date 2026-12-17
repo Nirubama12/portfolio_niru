@@ -12,9 +12,9 @@ export const profile = {
   email: "niru12@uw.edu",
   location: "Seattle, WA",
   availability: "Open to work",
-  roleLine: "Software · Data Science · ML",
+  roleLine: "ML · Data Science · Forward Deployed",
   headline:
-    "Hi, I'm Nirubama Anbhazhakan, a software engineer and data scientist building reliable backend systems, data pipelines and LLM applications in Seattle.",
+    "Hi, I'm Nirubama Anbhazhakan, an ML engineer and data scientist with a software engineering background, building LLM applications, models and data pipelines that ship to real users.",
   socials: [
     { label: "GitHub", url: "https://github.com/Nirubama12" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/nirubama-anbu/" },
@@ -23,16 +23,11 @@ export const profile = {
   about: {
     title: "About me.",
     text:
-      "I'm doing an MS in Data Science at the University of Washington (2026 – 2028), focused on LLM evaluation, agentic AI and applied ML. Before that I spent two years as a Developer Associate at SAP, owning the architecture and full-stack build of the Mobile Pipelines Dashboard used by 200+ mobile teams, from the SQL schema and REST APIs to a Go telemetry collector and an LLM that classifies errors in build logs. Right now I'm building DriftLens, a tool that measures how an LLM's behavior drifts between model versions, and I lead a mechanistic interpretability study as Research & Analytics Lead at the UW Data Science Society. I'm looking for software engineering, data science and ML internships and roles, working on backend systems, data pipelines or LLM applications.",
+      "I'm doing an MS in Data Science at the University of Washington (2026 – 2028), focused on LLM evaluation, agentic AI and applied ML. My engineering foundation comes from two years as a Developer Associate at SAP, owning the architecture and full-stack build of the Mobile Pipelines Dashboard used by 200+ mobile teams, from the SQL schema and REST APIs to a Go telemetry collector and an LLM that classifies errors in build logs. Right now I'm building DriftLens, a tool that measures how an LLM's behavior drifts between model versions, and I lead a mechanistic interpretability study as Research & Analytics Lead at the UW Data Science Society. I'm looking for ML engineering, data science and forward deployed engineering internships and roles, where I can build ML and LLM systems alongside customers and take them to production.",
   },
 };
 
 export const skills: { title: string; blurb: string; items: string[] }[] = [
-  {
-    title: "Backend & Data",
-    blurb: "APIs, schemas and pipelines that hold up in production.",
-    items: ["Python", "Go", "SQL", "C++", "FastAPI", "Flask", "Node.js", "REST APIs", "MySQL", "Pub/Sub", "Data Pipelines"],
-  },
   {
     title: "Machine Learning",
     blurb: "Models from notebook to real-time inference.",
@@ -42,6 +37,11 @@ export const skills: { title: string; blurb: string; items: string[] }[] = [
     title: "LLMs & Agents",
     blurb: "Retrieval, agents and evaluation you can measure.",
     items: ["RAG", "LangChain", "LangGraph", "Claude API", "Claude Code", "Ollama", "Prompt Design", "LLM Evaluation"],
+  },
+  {
+    title: "Backend & Data",
+    blurb: "APIs, schemas and pipelines that hold up in production.",
+    items: ["Python", "Go", "SQL", "C++", "FastAPI", "Flask", "Node.js", "REST APIs", "MySQL", "Pub/Sub", "Data Pipelines"],
   },
   {
     title: "Tools & Craft",
@@ -75,26 +75,6 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: "Mobile Pipelines Dashboard",
-    subtitle: "CI/CD observability platform",
-    category: "swe",
-    hashtags: ["#sap", "#fullstack", "#go", "#llm"],
-    status: "SAP · Jul 2024 – Jul 2026",
-    headline: ["Real-time CI/CD health for ", "200+ mobile teams", "."],
-    description:
-      "An end-to-end platform built from scratch at SAP Labs. A Go collector captures JSON telemetry from Jenkins, Azure and GitHub Actions and streams it through pub/sub into one normalized SQL schema. REST APIs and a full-stack dashboard turn that into live pipeline health, and an internal LLM reads unstructured build logs to surface the errors that matter.",
-    features: ["Architecture & SQL schema", "REST APIs + full-stack app", "Go collector + pub/sub", "LLM log analysis"],
-    metric: "200+",
-    metricLabel: "mobile teams with real-time pipeline visibility",
-    highlights: [
-      { value: "1 schema", label: "unifying Jenkins, Azure and GitHub Actions telemetry" },
-      { value: "15–20m", label: "of manual log tracing saved per incident" },
-    ],
-    role: "Owned the architecture, schema and full-stack build. Researched patterns across large volumes of unstructured logs to design the LLM's classification logic, and documented the architecture and workflows to speed up onboarding.",
-    visual: "dashboard",
-    tags: ["Full-stack", "REST APIs", "SQL", "Go", "Pub/Sub", "LLMs"],
-  },
-  {
     title: "No-Code CHT Configuration",
     subtitle: "Clinical guideline → health-worker form, with Medic",
     category: "ml",
@@ -116,22 +96,6 @@ export const projects: Project[] = [
     links: [{ label: "Code", url: "https://github.com/UtG1209/Medic-Mobile---AWS-Breaking-Barrier-" }],
   },
   {
-    title: "Neri Cash",
-    subtitle: "Cash-flow copilot for small businesses",
-    category: "data",
-    hashtags: ["#hackathon", "#fintech"],
-    status: "Claude Impact Lab · Oct 2026",
-    headline: ["Forecasting cash, ", "13 weeks", " ahead."],
-    description:
-      "A copilot for small-business owners whose vendors and customers all use different invoice formats and payment terms. It ingests messy CSV, XLSX, invoice-link and Zoho data, forecasts cash 13 weeks ahead and suggests what to do today, such as which customer to chase or which bill to push back.",
-    features: ["Multi-source data ingestion", "13-week cash forecast", "Daily next actions"],
-    metric: "2nd / 22",
-    metricLabel: "teams at the Claude Impact Lab Hackathon, Seattle AI Week",
-    role: "Owned the data-ingestion layer, turning every source format into data the forecast could use. Built with a team and a trading-company owner as product partner.",
-    visual: "forecast",
-    tags: ["Claude API", "Python", "Forecasting", "Data Ingestion", "Zoho"],
-  },
-  {
     title: "Smart Beneficiary Targeting Validation",
     subtitle: "Anomaly detection on humanitarian aid data",
     category: "data",
@@ -150,6 +114,42 @@ export const projects: Project[] = [
     role: "Built the medallion pipeline with PySpark, Delta Lake, Unity Catalog and Lakeflow, and developed the anomaly scoring tested in MLflow.",
     visual: "medallion",
     tags: ["PySpark", "Delta Lake", "Unity Catalog", "Lakeflow", "MLflow", "Genie"],
+  },
+  {
+    title: "Mobile Pipelines Dashboard",
+    subtitle: "CI/CD observability platform",
+    category: "swe",
+    hashtags: ["#sap", "#fullstack", "#go", "#llm"],
+    status: "SAP · Jul 2024 – Jul 2026",
+    headline: ["Real-time CI/CD health for ", "200+ mobile teams", "."],
+    description:
+      "An end-to-end platform built from scratch at SAP Labs. A Go collector captures JSON telemetry from Jenkins, Azure and GitHub Actions and streams it through pub/sub into one normalized SQL schema. REST APIs and a full-stack dashboard turn that into live pipeline health, and an internal LLM reads unstructured build logs to surface the errors that matter.",
+    features: ["Architecture & SQL schema", "REST APIs + full-stack app", "Go collector + pub/sub", "LLM log analysis"],
+    metric: "200+",
+    metricLabel: "mobile teams with real-time pipeline visibility",
+    highlights: [
+      { value: "1 schema", label: "unifying Jenkins, Azure and GitHub Actions telemetry" },
+      { value: "15–20m", label: "of manual log tracing saved per incident" },
+    ],
+    role: "Owned the architecture, schema and full-stack build. Researched patterns across large volumes of unstructured logs to design the LLM's classification logic, and documented the architecture and workflows to speed up onboarding.",
+    visual: "dashboard",
+    tags: ["Full-stack", "REST APIs", "SQL", "Go", "Pub/Sub", "LLMs"],
+  },
+  {
+    title: "Neri Cash",
+    subtitle: "Cash-flow copilot for small businesses",
+    category: "data",
+    hashtags: ["#hackathon", "#fintech"],
+    status: "Claude Impact Lab · Oct 2026",
+    headline: ["Forecasting cash, ", "13 weeks", " ahead."],
+    description:
+      "A copilot for small-business owners whose vendors and customers all use different invoice formats and payment terms. It ingests messy CSV, XLSX, invoice-link and Zoho data, forecasts cash 13 weeks ahead and suggests what to do today, such as which customer to chase or which bill to push back.",
+    features: ["Multi-source data ingestion", "13-week cash forecast", "Daily next actions"],
+    metric: "2nd / 22",
+    metricLabel: "teams at the Claude Impact Lab Hackathon, Seattle AI Week",
+    role: "Owned the data-ingestion layer, turning every source format into data the forecast could use. Built with a team and a trading-company owner as product partner.",
+    visual: "forecast",
+    tags: ["Claude API", "Python", "Forecasting", "Data Ingestion", "Zoho"],
   },
   {
     title: "DriftLens",
@@ -240,7 +240,7 @@ export const experience: { role: string; org: string; dates: string; kind: strin
       "Owned the architecture, schema and full-stack build of the Mobile Pipelines Dashboard, used by 200+ mobile teams.",
       "Built a Go data collector unifying telemetry from Jenkins, Azure and GitHub Actions into one SQL schema.",
       "Replaced 15–20 minutes of manual log tracing per incident with classification logic and an internal LLM.",
-      "Documented the architecture, workflows and codebase conventions, speeding up onboarding and cutting routine questions to seniors.",
+      "Worked with teams in Germany and Canada and led knowledge-transfer sessions; documented the architecture and workflows to speed up onboarding.",
     ],
   },
   {

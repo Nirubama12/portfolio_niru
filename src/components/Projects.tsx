@@ -75,7 +75,7 @@ export default function Projects() {
         index="03"
         slug="projects"
         title="Projects."
-        desc="Systems I've shipped in production at SAP, plus things I've built at hackathons and on my own."
+        desc="ML, data and LLM systems built with real partners and users: at SAP, at hackathons and on my own."
       />
       <div className="filters">
         {filters.map((f) => (
