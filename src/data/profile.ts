@@ -8,9 +8,11 @@ export const profile = {
   displayName: "Niru",
   // Photo in public/ (cropped face to mid-chest, 4:5). Set to "" to hide it.
   photo: "me.jpg",
+  // Résumé PDF in public/. Set to "" to hide the download buttons.
+  resume: "Nirubama_Anbhazhakan_Resume.pdf",
   email: "niru12@uw.edu",
   location: "Seattle, WA",
-  availability: "Available for roles",
+  availability: "Open to work",
   roleLine: "Software · Data Science · ML",
   headline:
     "Hi, I'm Nirubama Anbhazhakan, a software engineer and data scientist building reliable backend systems, data pipelines and LLM applications in Seattle.",
@@ -22,17 +24,9 @@ export const profile = {
     { label: "Email", url: "mailto:niru12@uw.edu" },
   ],
   about: {
-    title: ["From backend systems to", "LLM evaluation", "."],
-    paragraphs: [
-      "I started as a software engineer at SAP Labs India, designing the SQL schema, REST APIs and full-stack app behind the Mobile Pipelines Dashboard. I also worked on the Go telemetry collector that fed it, and integrated an LLM to surface errors from unstructured logs.",
-      "Now I'm doing an MS in Data Science at the University of Washington, focused on LLM evaluation, agentic AI and applied ML. Before that I earned a B.E. in Computer Science at the College of Engineering Guindy (CGPA 9.05), where I also filed a patent for an AI yoga coach.",
-    ],
-    now: [
-      { label: "Studying", value: "MS Data Science, UW" },
-      { label: "Building", value: "DriftLens, an LLM drift auditor" },
-      { label: "Researching", value: "UW Data Science Society" },
-      { label: "Based in", value: "Seattle, WA" },
-    ],
+    title: "About me.",
+    text:
+      "I'm doing an MS in Data Science at the University of Washington (2026 – 2028), focused on LLM evaluation, agentic AI and applied ML. Before that I spent two years as a Developer Associate at SAP Labs India, co-building the Mobile Pipelines Dashboard used by 200+ mobile teams, from the SQL schema and REST APIs to a Go telemetry collector and an LLM that surfaces errors from build logs. Right now I'm building DriftLens, a tool that measures how an LLM's behaviour drifts between model versions, and I lead a mechanistic interpretability study as Research & Analytics Lead at the UW Data Science Society. I'm looking for software engineering, data science and ML internships and roles, working on backend systems, data pipelines or LLM applications.",
   },
 };
 
@@ -195,10 +189,10 @@ export const research = {
   },
   other: [
     {
-      title: "Research & Analytics Team",
-      org: "Data Science Society, University of Washington",
+      title: "Do hallucination neurons drive fabricated tool calls?",
+      org: "Research & Analytics Lead · Data Science Society, UW",
       dates: "Oct 2026 – present",
-      text: "Collaborating on a team research project, with regular check-ins and peer review of proposals, methods and presentations.",
+      text: "Leading a mechanistic interpretability study on whether hallucination neurons cause agents to fabricate tool calls. Probing Gemma-3-4B-IT on BFCL v3 with L1-regularised logistic regression, with pre-registered hypotheses and bootstrap confidence intervals.",
     },
     {
       title: "LLM behaviour drift",
@@ -217,7 +211,7 @@ export const experience: { role: string; org: string; dates: string; kind: strin
     dates: "2026 — 2028",
     kind: "Education",
     points: [
-      "Member, Research & Analytics Team, Data Science Society: team research project with peer review of proposals, methods and presentations.",
+      "Research & Analytics Lead, Data Science Society: leading a mechanistic interpretability study on hallucination neurons and fabricated tool calls in agents (Gemma-3-4B-IT, BFCL v3).",
     ],
   },
   {

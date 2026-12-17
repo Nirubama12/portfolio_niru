@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { profile } from "../data/profile";
-import { ArrowRight, GitHubIcon, LinkedInIcon, MailIcon } from "./Icons";
+import { ArrowRight, GitHubIcon, LinkedInIcon, MailIcon, DownloadIcon } from "./Icons";
 
 function Photo() {
   const [ok, setOk] = useState(Boolean(profile.photo));
@@ -42,6 +42,9 @@ export default function Hero() {
         <div className="hero-actions">
           <a href="#work" className="btn btn-orange">View projects <ArrowRight /></a>
           <a href="#contact" className="btn btn-outline">Get in touch</a>
+          {profile.resume && (
+            <a href={`${import.meta.env.BASE_URL}${profile.resume}`} download className="btn btn-outline"><DownloadIcon /> Résumé</a>
+          )}
         </div>
       </div>
     </section>

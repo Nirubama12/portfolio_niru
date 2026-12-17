@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Section } from "./Reveal";
-import { ArrowRight, GitHubIcon, LinkedInIcon } from "./Icons";
+import { ArrowRight, GitHubIcon, LinkedInIcon, DownloadIcon } from "./Icons";
 import { profile } from "../data/profile";
 
 export default function Contact() {
@@ -33,6 +33,9 @@ export default function Contact() {
               <button className="btn btn-outline" onClick={copy}>{copied ? "Copied ✓" : "Copy email"}</button>
               <a className="btn btn-outline" href={profile.socials[1].url} target="_blank" rel="noopener"><LinkedInIcon /> LinkedIn</a>
               <a className="btn btn-outline" href={profile.socials[0].url} target="_blank" rel="noopener"><GitHubIcon /> GitHub</a>
+              {profile.resume && (
+                <a href={`${import.meta.env.BASE_URL}${profile.resume}`} download className="btn btn-outline"><DownloadIcon /> Résumé</a>
+              )}
             </div>
             <div className="copied" aria-live="polite">{profile.email}</div>
           </div>

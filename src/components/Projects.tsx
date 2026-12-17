@@ -45,15 +45,12 @@ function CaseStudy({ p, n }: { p: Project; n: number }) {
         <div className="checks">
           {p.features.map((f) => <span key={f}>{f}</span>)}
         </div>
+        <div className="stats">
+          {[{ value: p.metric, label: p.metricLabel }, ...(p.highlights ?? [])].map((h) => (
+            <div className="stat" key={h.value}><b>{h.value}</b><span>{h.label}</span></div>
+          ))}
+        </div>
         <div className="widgets">
-          <div className="widget light">
-            <div className="w-label">result</div>
-            <div className="w-num">{p.metric}</div>
-            <div className="w-desc">{p.metricLabel}</div>
-            {p.highlights?.map((h) => (
-              <div className="w-hl" key={h.label}><b>{h.value}</b><span>{h.label}</span></div>
-            ))}
-          </div>
           <div className="widget visual" aria-hidden>
             <ProjectVisual kind={p.visual} fit="contain" />
           </div>
